@@ -1,0 +1,244 @@
+#include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int freq[256] = {0};
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Count frequency of each character
+    for(int i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] != '\n')
+        {
+            freq[(unsigned char)str[i]]++;
+        }
+    }
+
+    // Display frequency
+    for(int i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] != '\n' && freq[(unsigned char)str[i]] != 0)
+        {
+            printf("%c = %d\n", str[i],
+                   freq[(unsigned char)str[i]]);
+
+            freq[(unsigned char)str[i]] = 0;
+        }
+    }
+
+    return 0;
+}
+
+E
+X
+P
+L
+A
+N
+A
+T
+I
+O
+N
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Let's break this into three parts:
+freq[(unsigned char)str[i]]++;
+This statement increases the frequency count of the current character by 1.
+1. str[i]
+Represents the current character.
+
+For example, if:
+char str[] = "banana";
+When i = 1, str[i] is 'a'.
+2. (unsigned char)str[i]
+This converts the character into an unsigned character value, which we can safely use as an array index.
+
+For example, the character 'a' has the numeric value 97 in ASCII.
+
+So:
+freq[(unsigned char)'a']
+is equivalent to:
+freq[97]
+3. ++
+Increases that particular array element by 1.
+
+For example:
+freq[97]++;
+means:
+freq[97] = freq[97] + 1;
+Dry run: banana
+Character	Array operation	Frequency
+b	freq[98]++	1
+a	freq[97]++	1
+n	freq[110]++	1
+a	freq[97]++	2
+n	freq[110]++	2
+a	freq[97]++	3
+Final frequency
+b
+1
+a
+3
+n
+2
+The key idea: Instead of creating separate variables for every character, we use the character's numeric value as an index in the freq array.
+freq means
+freq is simply the name of an integer array. It is short for frequency.
+int freq[256] = {0};
+- int → Stores integer values.
+- freq → Array name.
+- [256] → Contains 256 elements.
+- = {0} → Initializes all elements to zero.
+For example:
+freq[97] = 3;
+Means the character represented by ASCII value 97 ('a') appeared 3 times.
+
+Remember: freq is not a predefined C function or keyword. We chose that name ourselves! You could also call it count.
+1 selection
+if(str[i] != '\n')
+This condition checks whether the current character is not a newline character.
+Why do we need this?
+Remember, we used:
+fgets(str, sizeof(str), stdin);
+When you press Enter after typing your input, fgets() may store the newline character '\n' in the string.
+
+For example, if you enter banana, the string may look like this:
+Index	Character
+0	b
+1	a
+2	n
+3	a
+4	n
+5	a
+6	'\n'
+7	'\0'
+We don't want to count the newline as an ordinary character.
+
+Therefore:
+if(str[i] != '\n')
+{
+    freq[(unsigned char)str[i]]++;
+}
+means count the character only if it isn't a newline.
+
+Remember:
+- '\n' → Newline character (Enter).
+- '\0' → Null character (marks the end of the string).
+They are different!
+1 selection
+Let's break this down:
+freq[(unsigned char)str[i]] != 0
+It checks whether the frequency of the current character is not equal to zero.
+Example: banana
+After counting frequencies:
+Character	Frequency
+b	1
+a	3
+n	2
+Suppose the loop reaches a.
+freq[(unsigned char)'a'] != 0
+This becomes:
+3 != 0
+True
+ So we print a = 3.
+But why do we need this condition?
+Look at the next statement:
+freq[(unsigned char)str[i]] = 0;
+After printing a = 3, we set its frequency to zero.
+
+When the loop encounters a again, the condition becomes:
+0 != 0
+False
+ So it won't print a again.
+
+In simple words: This condition prevents duplicate characters from being printed multiple times.
+what if this statement iz not thw=ere
+If this condition is removed:
+freq[(unsigned char)str[i]] != 0
+the program may print duplicate characters multiple times.
+
+Let's understand with banana.
+
+Suppose the frequency-counting loop has already calculated:
+Character	Frequency
+b	1
+a	3
+n	2
+Now consider the printing loop.
+Case 1: Condition is present
+if(str[i] != '\n' && freq[(unsigned char)str[i]] != 0)
+{
+    printf("%c = %d\n", str[i], freq[(unsigned char)str[i]]);
+    freq[(unsigned char)str[i]] = 0;
+}
+Output:
+b = 1
+a = 3
+n = 2
+Case 2: Condition is removed
+if(str[i] != '\n')
+{
+    printf("%c = %d\n", str[i], freq[(unsigned char)str[i]]);
+    freq[(unsigned char)str[i]] = 0;
+}
+Output:
+b = 1
+a = 3
+n = 2
+a = 0
+n = 0
+a = 0
+Why? Because the loop visits every character, including repeated a and n.
+
+Important: The freq != 0 condition prevents printing characters whose frequencies have already been reset to zero.
+1 selection
+what if this conditio is removed
+If we remove this statement:
+freq[(unsigned char)str[i]] = 0;
+the program will print each character's frequency repeatedly.
+Example: banana
+After the counting loop:
+Character	Frequency
+b	1
+a	3
+n	2
+Without resetting the frequency to zero, the output becomes:
+b = 1
+a = 3
+n = 2
+a = 3
+n = 2
+a = 3
+Why?
+The printing loop visits every character in the original string:
+
+b → a → n → a → n → a
+
+Since we never reset the frequency, every occurrence prints the same frequency again.
+Remember the two statements:
+- freq[...] != 0 checks whether the character has already been printed.
+- freq[...] = 0 marks that character as already printed.
+Quick question: If we remove both statements, what do you think will happen to the output?
