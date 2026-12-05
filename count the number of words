@@ -1,0 +1,60 @@
+METHOD 1:FIRST GO FOR METHOD 2 THEN 1
+  #include <stdio.h>
+
+int main()
+{
+    char str[200];
+    int words = 0;
+    int inWord = 0;
+
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);
+
+    for(int i = 0; str[i] != '\0'; i++)
+    {
+        if(str[i] != ' ' && str[i] != '\n')
+        {
+            if(inWord == 0)
+            {
+                words++;
+                inWord = 1;
+            }
+        }
+        else
+        {
+            inWord = 0;
+        }
+    }
+
+    printf("Number of words: %d\n", words);
+
+    return 0;
+}
+
+
+
+
+METHOD 2:THIS IS ACTUALLY EASY METHOD
+#include <stdio.h>
+#include <string.h>
+
+int main()
+{
+    char str[200];
+    int words = 0;
+
+    printf("Enter a sentence: ");
+    fgets(str, sizeof(str), stdin);
+
+    char *p = strtok(str, " \n");THE DELIMITERS ARE SPACE AND NEW LINE CHARACTER
+
+    while(p != NULL)
+    {
+        words++;
+        p = strtok(NULL, " \n");
+    }
+
+    printf("Number of words: %d\n", words);
+
+    return 0;
+}
