@@ -1,0 +1,33 @@
+#include <stdio.h>
+
+int main()
+{
+    char str[100];
+    int count = 0, flag = 1;
+
+    printf("Enter a string: ");
+    scanf("%99s", str);
+
+    // Find length
+    for(int i = 0; str[i] != '\0'; i++)
+    {
+        count++;
+    }
+
+    // Check palindrome
+    for(int i = 0; i < count / 2; i++)
+    {
+        if(str[i] != str[count - 1 - i])
+        {
+            flag = 0;
+            break;
+        }
+    }
+
+    if(flag == 1)
+        printf("Palindrome");
+    else
+        printf("Not a palindrome");
+
+    return 0;
+}
