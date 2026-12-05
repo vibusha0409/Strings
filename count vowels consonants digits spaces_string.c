@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <ctype.h>
-
+👆👆👆👆👆👆👆👆👆👆👆this header file is v v v v v imp as u r using tolower function
 int main()
 {
     char str[100];
