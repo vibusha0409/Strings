@@ -1,0 +1,187 @@
+
+#include <stdio.h>
+
+int main() {
+    char str1[100], str2[100];
+    int freq[256] = {0};
+    int i, flag = 0;
+
+    printf("Enter first string: ");
+    scanf("%99s", str1);
+
+    printf("Enter second string: ");
+    scanf("%99s", str2);
+
+    for (i = 0; str1[i] != '\0'; i++) {
+        freq[(unsigned char)str1[i]]++;
+    }
+
+    for (i = 0; str2[i] != '\0'; i++) {
+        freq[(unsigned char)str2[i]]--;
+    }
+
+    for (i = 0; i < 256; i++) {
+        if (freq[i] != 0) {
+            flag = 1;
+            break;
+        }
+    }
+
+    if (flag == 0) {
+        printf("Strings are anagrams\n");
+    } else {
+        printf("Strings are not anagrams\n");
+    }
+
+    return 0;
+}
+Step 1: Input
+Enter first string: cat
+Enter second string: act
+
+
+The character arrays contain:
+Index	str1	str2
+0	c	a
+1	a	c
+2	t	t
+3	\0	\0
+
+Remember: \0 indicates the end of a string.
+Step 2: Initialize the frequency array
+int freq[256] = {0};
+
+
+All 256 positions are initialized to zero.
+
+For our example, the important positions are:
+Character	ASCII position	Initial frequency
+a	97	0
+c	99	0
+t	116	0
+
+Step 3: First for loop
+for (i = 0; str1[i] != '\0'; i++) {
+    freq[(unsigned char)str1[i]]++;
+}
+
+
+This loop increases the frequency of every character in str1.
+
+Iteration 1
+- i = 0
+- str1[0] = 'c'
+- freq['c']++
+- Frequency of c changes from 0 to 1.
+Iteration 2
+- i = 1
+- str1[1] = 'a'
+- freq['a']++
+- Frequency of a changes from 0 to 1.
+Iteration 3
+- i = 2
+- str1[2] = 't'
+- freq['t']++
+- Frequency of t changes from 0 to 1.
+Iteration 4
+- i = 3
+- str1[3] = '\0'
+- Condition becomes false.
+- Loop terminates.
+Frequency array after the first loop:
+Character	Frequency
+a	1
+c	1
+t	1
+
+All other positions remain zero.
+Step 4: Second for loop
+for (i = 0; str2[i] != '\0'; i++) {
+    freq[(unsigned char)str2[i]]--;
+}
+
+
+Now we decrease the frequency of every character in str2.
+
+Iteration 1
+- i = 0
+- str2[0] = 'a'
+- freq['a']--
+- 1 becomes 0.
+Iteration 2
+- i = 1
+- str2[1] = 'c'
+- freq['c']--
+- 1 becomes 0.
+Iteration 3
+- i = 2
+- str2[2] = 't'
+- freq['t']--
+- 1 becomes 0.
+Iteration 4
+- i = 3
+- str2[3] = '\0'
+- Condition becomes false.
+- Loop terminates.
+Frequency array after the second loop:
+Character	Before	Operation	After
+a	1	1 − 1	0
+c	1	1 − 1	0
+t	1	1 − 1	0
+
+All other positions are also zero.
+Step 5: Third for loop — the important part!
+for (i = 0; i < 256; i++) {
+    if (freq[i] != 0) {
+        flag = 1;
+        break;
+    }
+}
+
+
+Let's trace this carefully.
+
+Initially:
+flag = 0;
+
+
+The loop checks frequency positions from 0 to 255.
+Iteration	i	freq[i]	freq[i] != 0
+1	0	0	False
+2	1	0	False
+3	2	0	False
+4	3	0	False
+...	...	...	...
+98	97 (a)	0	False
+100	99 (c)	0	False
+117	116 (t)	0	False
+...	...	...	...
+256	255	0	False
+
+Notice:
+- Every frequency is zero.
+- Therefore, freq[i] != 0 is always false.
+- flag = 1 never executes.
+- break never executes.
+- The loop completes all 256 iterations.
+Final value:
+flag = 0;
+
+
+Step 6: Final if-else
+if (flag == 0) {
+    printf("Strings are anagrams\n");
+} else {
+    printf("Strings are not anagrams\n");
+}
+
+
+Substitute the value:
+if (0 == 0)
+
+
+This is true!
+
+So the first block executes.
+Final output
+Strings are anagrams
