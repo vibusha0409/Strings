@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    char str[100];
+    int freq[256] = {0};
+
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);
+
+    // Count frequency of each character
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] != '\n') {
+            freq[(unsigned char)str[i]]++;
+        }
+    }
+
+    // Print duplicate characters
+    printf("Duplicate characters are:\n");
+
+    for (int i = 0; i < 256; i++) {
+        if (freq[i] > 1) {
+            printf("%c = %d\n", i, freq[i]);
+        }
+    }
+
+    return 0;
+}
+
+
+Remember this difference!
+
+str[i]	       ---------->    Character at string index i
+freq[i]	       ---------->    Frequency stored at array index i
+i in second loop -------->	  ASCII index
