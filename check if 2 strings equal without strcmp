@@ -1,0 +1,123 @@
+
+#include <stdio.h>
+
+int main() {
+    char str1[100], str2[100];
+    int i = 0, flag = 0;
+
+    printf("Enter first string: ");
+    fgets(str1, sizeof(str1), stdin);
+
+    printf("Enter second string: ");
+    fgets(str2, sizeof(str2), stdin);
+
+    // Remove newline from first string
+    for (i = 0; str1[i] != '\0'; i++) {
+        if (str1[i] == '\n') {
+            str1[i] = '\0';
+            break;
+        }
+    }
+
+    // Remove newline from second string
+    for (i = 0; str2[i] != '\0'; i++) {
+        if (str2[i] == '\n') {
+            str2[i] = '\0';
+            break;
+        }
+    }
+
+    // Compare strings
+    i = 0;
+
+    while (str1[i] != '\0' || str2[i] != '\0') {
+
+        if (str1[i] != str2[i]) {
+            flag = 1;
+            break;
+        }
+
+        i++;
+    }
+
+    if (flag == 0) {
+        printf("Strings are equal");
+    }
+    else {
+        printf("Strings are not equal");
+    }
+
+    return 0;
+}
+
+
+2. Understand the important parts
+A. Why use flag = 0?
+int flag = 0;
+
+
+- 0 means no difference found yet.
+- 1 means a difference was found.
+B. Why use || in the while condition?
+while (str1[i] != '\0' || str2[i] != '\0')
+
+
+This is very important!
+
+Suppose:
+str1 = "hello";
+str2 = "hell";
+
+
+At index 4:
+Expression	Value
+str1[4]	'o'
+str2[4]	'\0'
+
+The condition detects that at least one string hasn't ended.
+
+Then:
+if (str1[i] != str2[i])
+
+
+Finds the difference.
+
+C. Why break?
+flag = 1;
+break;
+hgets stored as a new line character is it so
+Yes! Exactly. You've understood it correctly. 🎯
+
+Whenever you use fgets() and press Enter, the newline character \n is stored in the string, provided there is enough space in the buffer.
+
+For example:
+
+char str[20];
+fgets(str, sizeof(str), stdin);
+
+You enter:
+
+Hello
+Internally, the string becomes:
+
+'H' 'e' 'l' 'l' 'o' '\n' '\0'
+
+Remember the difference:
+
+Character
+
+Meaning
+
+\n
+
+Newline (Enter key)
+
+\0
+
+Marks the end of a C string
+
+To remove the newline:
+
+str[strcspn(str, "\n")] = '\0';
+
+Or use the loop method we learned earlier.
