@@ -12,7 +12,9 @@ int main() {
     fgets(str2, sizeof(str2), stdin);
 
     // Remove newline from first string
-    for (i = 0; str1[i] != '\0'; i++) {
+    for (i = 0; str1[i] != '\0'; i++) {      
+    Continue as long as at least one string has not ended.
+This is useful because if one string is longer, we must detect that difference.
         if (str1[i] == '\n') {
             str1[i] = '\0';
             break;
