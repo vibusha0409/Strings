@@ -13,8 +13,6 @@ int main() {
 
     // Remove newline from first string
     for (i = 0; str1[i] != '\0'; i++) {      
-    Continue as long as at least one string has not ended.
-This is useful because if one string is longer, we must detect that difference.
         if (str1[i] == '\n') {
             str1[i] = '\0';
             break;
@@ -33,7 +31,8 @@ This is useful because if one string is longer, we must detect that difference.
     i = 0;
 
     while (str1[i] != '\0' || str2[i] != '\0') {
-
+Continue as long as at least one string has not ended.
+This is useful because if one string is longer, we must detect that difference.
         if (str1[i] != str2[i]) {
             flag = 1;
             break;
